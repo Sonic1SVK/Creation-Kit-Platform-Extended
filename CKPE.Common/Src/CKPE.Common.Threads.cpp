@@ -159,14 +159,14 @@ namespace CKPE
 							ULONG StateMask;
 						} state{};
 
-						constexpr ULONG ProcessPowerThrottling = 4;
-						constexpr ULONG PROCESS_POWER_THROTTLING_EXECUTION_SPEED = 0x1;
+						constexpr int kProcessPowerThrottling = 4; // ProcessPowerThrottling
+						constexpr ULONG kPowerThrottlingExecutionSpeed = 0x1; // PROCESS_POWER_THROTTLING_EXECUTION_SPEED
 
 						state.Version = 1;
-						state.ControlMask = PROCESS_POWER_THROTTLING_EXECUTION_SPEED;
+						state.ControlMask = kPowerThrottlingExecutionSpeed;
 						state.StateMask = 0; // disable
 
-						if (procSetProcessInformation(hCurrentProcess, (int)ProcessPowerThrottling, &state, sizeof(state)))
+						if (procSetProcessInformation(hCurrentProcess, kProcessPowerThrottling, &state, sizeof(state)))
 							_MESSAGE("Disabled process power throttling (EcoQoS/Efficiency mode)"sv);
 						else
 						{

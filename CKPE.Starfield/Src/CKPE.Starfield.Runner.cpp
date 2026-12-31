@@ -49,6 +49,7 @@
 #include <Patches/CKPE.Starfield.Patch.TESPointerHandleDetail.h>
 #include <Patches/CKPE.Starfield.Patch.Unicode.h>
 #include <Patches/CKPE.Starfield.Patch.VersionControlMergeWorkaround.h>
+#include <Patches/CKPE.Starfield.Patch.WireframeToggleDiag.h>
 
 namespace CKPE
 {
@@ -96,6 +97,7 @@ namespace CKPE
 			mgr->Register(new Patch::TESPointerHandleDetail);
 			mgr->Register(new Patch::Unicode);
 			mgr->Register(new Patch::VersionControlMergeWorkaround);
+			mgr->Register(new Patch::WireframeToggleDiag);
 		}
 
 		bool Runner::RegisterExternalResources() noexcept(true)

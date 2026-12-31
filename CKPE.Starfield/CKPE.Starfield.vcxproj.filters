@@ -83,6 +83,9 @@
     <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.DisableAssertion.cpp">
       <Filter>Patches</Filter>
     </ClCompile>
+    <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.WireframeToggleDiag.cpp">
+      <Filter>Patches</Filter>
+    </ClCompile>
     <ClCompile Include="Src\Patches\CKPE.Starfield.Patch.Console.cpp">
       <Filter>Patches</Filter>
     </ClCompile>
@@ -274,6 +277,9 @@
       <Filter>Patches</Filter>
     </ClInclude>
     <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.DisableAssertion.h">
+      <Filter>Patches</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.WireframeToggleDiag.h">
       <Filter>Patches</Filter>
     </ClInclude>
     <ClInclude Include="Include\Patches\CKPE.Starfield.Patch.Console.h">

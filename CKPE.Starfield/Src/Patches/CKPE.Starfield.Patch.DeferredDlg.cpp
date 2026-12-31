@@ -51,10 +51,11 @@ namespace CKPE
 
 			bool DeferredDlg::DoQuery() const noexcept(true)
 			{
-				// Disabled by default: breaks dialogue voice record/playback controls (greyed out) in Starfield.
-				// Can be re-enabled manually for testing: [CreationKit] bUIDefer=true
+				// Enabled by default (flicker reduction). RDW_ALLCHILDREN keeps child controls
+				// (e.g. dialogue voice record/playback buttons) repainting correctly.
+				// Can be disabled manually: [CreationKit] bUIDefer=false
 				return (VersionLists::GetEditorVersion() >= VersionLists::EDITOR_STARFIELD_1_14_70_0) &&
-					_READ_OPTION_BOOL("CreationKit", "bUIDefer", false);
+					_READ_OPTION_BOOL("CreationKit", "bUIDefer", true);
 			}
 
 			bool DeferredDlg::DoActive(Common::RelocatorDB::PatchDB* db) noexcept(true)
@@ -88,7 +89,7 @@ namespace CKPE
 				SendMessageA((HWND)ControlHandle, WM_SETREDRAW, FALSE, 0);
 				fast_call<void>(pointer_DeferredDlg_sub1, Thisptr, ControlHandle, Unknown1, Unknown2);
 				SendMessageA((HWND)ControlHandle, WM_SETREDRAW, TRUE, 0);
-				RedrawWindow((HWND)ControlHandle, NULL, NULL, RDW_ERASE | RDW_INVALIDATE | RDW_NOCHILDREN);
+				RedrawWindow((HWND)ControlHandle, NULL, NULL, RDW_ERASE | RDW_INVALIDATE | RDW_ALLCHILDREN);
 			}
 
 			void DeferredDlg::sub2(void* Thisptr, void* ControlHandle, std::int64_t Unknown1, std::int64_t Unknown2) noexcept(true)
@@ -96,7 +97,7 @@ namespace CKPE
 				SendMessageA((HWND)ControlHandle, WM_SETREDRAW, FALSE, 0);
 				fast_call<void>(pointer_DeferredDlg_sub2, Thisptr, ControlHandle, Unknown1, Unknown2);
 				SendMessageA((HWND)ControlHandle, WM_SETREDRAW, TRUE, 0);
-				RedrawWindow((HWND)ControlHandle, NULL, NULL, RDW_ERASE | RDW_INVALIDATE | RDW_NOCHILDREN);
+				RedrawWindow((HWND)ControlHandle, NULL, NULL, RDW_ERASE | RDW_INVALIDATE | RDW_ALLCHILDREN);
 			}
 
 			void DeferredDlg::sub3(void* Thisptr, void** ControlHandle) noexcept(true)
@@ -104,7 +105,7 @@ namespace CKPE
 				SendMessageA((HWND)*ControlHandle, WM_SETREDRAW, FALSE, 0);
 				fast_call<void>(pointer_DeferredDlg_sub3, Thisptr, ControlHandle);
 				SendMessageA((HWND)*ControlHandle, WM_SETREDRAW, TRUE, 0);
-				RedrawWindow((HWND)*ControlHandle, NULL, NULL, RDW_ERASE | RDW_INVALIDATE | RDW_NOCHILDREN);
+				RedrawWindow((HWND)*ControlHandle, NULL, NULL, RDW_ERASE | RDW_INVALIDATE | RDW_ALLCHILDREN);
 			}
 
 		/*	void DeferredDlg::deferredCombobox(std::int64_t a1, std::int64_t a2, std::int64_t a3, std::int64_t a4,
